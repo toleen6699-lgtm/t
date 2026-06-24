@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <title>قسم التفاعل</title>
+  <!-- استدعاء خط Tajawal -->
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      background-color: #fffbea; /* خلفية أصفر جبني فاتح */
+      font-family: 'Tajawal', sans-serif;
+      margin: 0;
+      padding: 0;
+    }
+
+    /* القائمة العلوية */
+    .navbar {
+      width: 100%;
+      background-color: #2c3e50;
+      display: flex;
+      justify-content: center;
+         flex-direction: row-reverse;
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: 10;
+    }
+    .navbar a {
+      color: #fff;
+      text-align: center;
+      padding: 14px 20px;
+      text-decoration: none;
+      font-size: 16px;
+      transition: background 0.3s, color 0.3s;
+    }
+    .navbar a:hover {
+      background-color: #1abc9c;
+      color: #000;
+    }
+    .navbar a.active {
+      background-color: #e67e22;
+      color: #fff;
+    }
+
+    .content {
+      margin-top: 80px; /* حتى لا يغطي النص القائمة */
+      text-align: center;
+      padding: 30px;
+    }
+
+    h1 {
+      color: #444;
+      margin-bottom: 10px;
+    }
+
+    p {
+      color: #555;
+      margin-bottom: 20px;
+      line-height: 1.6;
+    }
+
+    textarea {
+      width: 80%;
+      height: 200px;
+      border: 2px solid #ccc;
+      border-radius: 10px;
+      padding: 15px;
+      font-size: 16px;
+      resize: none;
+      margin-bottom: 20px;
+      font-family: 'Tajawal', sans-serif;
+    }
+
+    .btn {
+      background-color: #f0a500;
+      color: #fff;
+      border: none;
+      padding: 12px 25px;
+      font-size: 18px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: transform 0.3s;
+      font-family: 'Tajawal', sans-serif;
+    }
+    .btn:hover {
+      transform: scale(1.05);
+    }
+
+    .envelope {
+      width: 150px;
+      margin: 20px auto;
+      opacity: 0;
+      animation: fadeIn 0.5s forwards;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes moveUp {
+      0% { transform: translateY(0); opacity: 1; }
+      100% { transform: translateY(-300px); opacity: 0; }
+    }
+
+    .feedback-box {
+      margin-top: 50px;
+    }
+    .hamburger-menu {
+  position: fixed;
+  top: 20px;
+  left: 20px;
+  cursor: pointer;
+  z-index: 1000;
+}
+.hamburger-menu span {
+  display: block;
+  width: 30px;
+  height: 4px;
+  margin: 6px;
+  background: #000;
+}
+
+.side-menu {
+  position: fixed;
+  top: 0;
+  right: -250px;
+  width: 250px;
+  height: 100%;
+  background: #2c3e50; /* اللون الداكن */
+  transition: right 0.3s ease;
+  padding-top: 60px;
+  z-index: 999;
+}
+.side-menu a {
+  display: block;
+  padding: 15px;
+  text-decoration: none;
+  color: #fff; /* النص أبيض */
+}
+.side-menu a:hover {
+  background: #34495e; /* درجة أفتح عند المرور */
+}
+.side-menu a.active {
+  background: #e67e22; /* البرتقالي */
+  color: #fff;         /* الكلمة تبقى بيضاء */
+  font-weight: bold;
+}
+.side-menu.active {
+  right: 0;
+}
+.contact-box {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  text-align: center;
+  background: #fff;
+  padding: 15px;
+  border-radius: 12px;
+  box-shadow: 0 0 15px rgba(0,0,0,0.2);
+}
+
+.contact-text {
+  font-size: 14px;
+  color: #2c3e50;
+  margin-bottom: 10px;
+  font-weight: bold;
+}
+.contact-section {
+  margin-top: 40px;
+  text-align: center;
+}
+
+.contact-text {
+  font-size: 16px;
+  color: #2c3e50;
+  font-weight: bold;
+  margin-bottom: 15px;
+}
+
+.contact-content {
+  display: flex;
+  flex-direction: column; /* صورة فوق الرقم */
+  align-items: center;
+  gap: 10px;
+}
+
+.contact-image {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%; /* يجعل الصورة دائرية */
+  border: 3px solid #e67e22; /* إطار برتقالي */
+}
+
+.contact-number {
+  font-size: 18px;
+  color: #e75c85;
+  font-weight: bold;
+}
+ .star {
+    font-size: 80px;
+    cursor: pointer;
+    color: #ccc; /* النجوم فارغة */
+    transition: color 0.3s;
+    margin: 5px;
+  }
+  .star.selected {
+    color: #f0a500; /* النجوم المضيئة باللون الأصفر */
+  }
+  </style>
+</head>
+<body>
+   <audio id="bgMusic" loop hidden>
+  <source src="the-sound-of-summer-raindrops-in-the-forest (1).mp3" type="audio/mpeg">
+  متصفحك لا يدعم تشغيل الصوت.
+</audio>
+  <!-- القائمة العلوية -->
+ <!-- زر الثلاث خطوط -->
+<div class="hamburger-menu">
+  <span></span>
+  <span></span>
+  <span></span>
+</div>
+
+<!-- القائمة الجانبية -->
+<nav class="side-menu">
+  <a href="index.html">الصفحة الرئيسية</a>
+  <a href="project.html">عن المشروع</a>
+  <a href="complex.html">العقد النفسية</a>
+  <a href="family.html">الأسرة والمشاعر</a>
+  <a href="solutions.html">التوعية و الحلول</a>
+  <a href="activities.html">الأنشطة الداعمة</a>
+  <a href="interaction.html" class="active">التفاعل</a>
+  <a href="123.html">إحصائيات المشروع</a>
+</nav>
+
+  <div class="content">
+    <!-- الجملة الأولى -->
+    <h1>تريد التفريغ عن مشاعرك و لكن لا تجد طريقة مناسبة ؟</h1>
+    <!-- الجملة الثانية -->
+    <p>يمكنك الآن كتابة كل همومك و مشاعرك في (رسالة تفريغ مشاعر) حيث تكتب الأفكار و المشاعر العالقة في نفسك، وبالطبع هذه الرسائل لن تصل إلى أي جهة حتى مصممي الصفحة لن يستطيعوا الاطلاع عليها.</p>
+
+    <!-- صندوق الكتابة -->
+    <textarea id="feelingsBox" placeholder="اكتب هنا ما تشاء..."></textarea><br>
+    <button class="btn" onclick="sendFeelings()">إرسال</button>
+
+    <!-- مكان ظهور صورة الظرف -->
+    <div id="envelopeContainer"></div>
+
+  </div>
+<!-- قسم التواصل -->
+<div class="contact-section">
+  <p class="contact-text">يمكنك التواصل مع الأخصائيين للضرورة على الخط الساخن</p>
+  <div class="contact-content">
+    <img src="doctor.png" alt="صورة الأخصائي" class="contact-image">
+    <p class="contact-number">0790211701</p>
+  </div>
+</div>
+
+<!-- قسم التقييم -->
+<div class="rating-section" style="text-align:center; margin-top:50px;">
+  <p style="font-size:18px; font-weight:bold; color:#2c3e50;">قيّمنا ⭐</p>
+  <div id="stars">
+    <span class="star" data-value="1">&#9734;</span>
+    <span class="star" data-value="2">&#9734;</span>
+    <span class="star" data-value="3">&#9734;</span>
+    <span class="star" data-value="4">&#9734;</span>
+    <span class="star" data-value="5">&#9734;</span>
+  </div>
+  <button id="submitRating" class="btn" style="margin-top:15px;">إرسال</button>
+</div>
+  <script>
+  document.addEventListener("click", function() {
+    const audio = document.getElementById("bgMusic");
+    if (audio.paused) {
+      audio.play();
+    }
+  });
+
+    function sendFeelings() {
+      // تفريغ النص
+      document.getElementById("feelingsBox").value = "";
+
+      // إضافة صورة الظرف (أنتِ تضيفين الصورة بنفسك باسم envelope.png)
+      const envelopeContainer = document.getElementById("envelopeContainer");
+      envelopeContainer.innerHTML = "<img src='envelope.png' class='envelope'>";
+
+      // بعد 3 ثواني يبدأ الظرف بالحركة للأعلى
+      setTimeout(() => {
+        const envelope = document.querySelector(".envelope");
+        if (envelope) {
+          envelope.style.animation = "moveUp 1s forwards";
+        }
+      }, 3000);
+
+      // بعد 4 ثواني يختفي الظرف تمامًا
+      setTimeout(() => {
+        envelopeContainer.innerHTML = "";
+      }, 4000);
+    }
+     const hamburger = document.querySelector('.hamburger-menu');
+  const sideMenu = document.querySelector('.side-menu');
+
+  hamburger.addEventListener('click', () => {
+    sideMenu.classList.toggle('active');
+  });
+    
+  const stars = document.querySelectorAll('.star');
+  let selectedRating = 0;
+
+  stars.forEach(star => {
+    star.addEventListener('click', () => {
+      selectedRating = parseInt(star.getAttribute('data-value'));
+      // تلوين النجوم حسب الاختيار
+      stars.forEach(s => {
+        if (parseInt(s.getAttribute('data-value')) <= selectedRating) {
+          s.classList.add('selected');
+        } else {
+          s.classList.remove('selected');
+        }
+      });
+    });
+  });
+
+  document.getElementById('submitRating').addEventListener('click', () => {
+    if (selectedRating > 0) {
+      alert("شكراً لتقييمك: " + selectedRating + " نجوم ⭐");
+    }
+    // إعادة النجوم لتكون فارغة
+    stars.forEach(s => s.classList.remove('selected'));
+    selectedRating = 0;
+  });
+  </script>
+
+</body>
+</html>

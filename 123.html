@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <title>إحصائيات المشروع</title>
+  <style>
+    body {
+      font-family: "Tahoma", sans-serif;
+      margin: 0;
+      background-color: #fff;
+      direction: rtl; /* يجعل الكلام على اليمين */
+    }
+
+    /* ✦ الشريط العلوي (الهامبرغر) */
+    .hamburger-menu {
+      position: fixed;
+      top: 20px;
+      left: 20px;
+      cursor: pointer;
+      z-index: 1000;
+    }
+    .hamburger-menu span {
+      display: block;
+      width: 30px;
+      height: 4px;
+      margin: 6px;
+      background: #000;
+    }
+
+    /* ✦ القائمة الجانبية */
+    .side-menu {
+      position: fixed;
+      top: 0;
+      right: -250px;
+      width: 250px;
+      height: 100%;
+      background: #2c3e50; /* اللون الداكن */
+      transition: right 0.3s ease;
+      padding-top: 60px;
+      z-index: 999;
+    }
+    .side-menu a {
+      display: block;
+      padding: 15px;
+      text-decoration: none;
+      color: #fff; /* النص أبيض */
+    }
+    .side-menu a:hover {
+      background: #34495e; /* درجة أفتح عند المرور */
+    }
+    .side-menu a.active {
+      background: #e67e22; /* البرتقالي */
+      color: #fff;         /* الكلمة تبقى بيضاء */
+      font-weight: bold;
+    }
+    .side-menu.active {
+      right: 0;
+    }
+
+    /* ✦ العنوان الرئيسي */
+    .main-title {
+      text-align: center;
+      font-size: 56px;
+      color: #000000; /* يمكنك تغيير اللون */
+      margin: 80px 0 30px;
+    }
+
+    /* ✦ العناوين الفرعية */
+    .sub-title {
+      color: #000;
+      font-size: 22px;
+      margin: 20px 0;
+      text-align: right; /* محاذاة لليمين */
+    }
+
+    /* ✦ الصور عموديًا */
+    .images-column {
+      display: flex;
+      flex-direction: column; /* الصور أسفل بعض */
+      align-items: flex-start; /* تبدأ من اليمين */
+      gap: 20px; /* مسافة بين الصور */
+      margin-bottom: 30px;
+    }
+
+    /* ✦ تنسيق الصور */
+    .stat-image {
+      border: 2px solid #000; /* حواف سوداء */
+      width: 801px;  /* يمكنك تعديل العرض */
+      height: auto;  /* يحافظ على التناسب */
+    }
+  </style>
+</head>
+<body>
+  
+<!-- ✦ شريط علوي -->
+<div class="hamburger-menu">
+  <span></span>
+  <span></span>
+  <span></span>
+</div>
+
+<nav class="side-menu">
+  <a href="index.html">الصفحة الرئيسية</a>
+  <a href="project.html">عن المشروع</a>
+  <a href="complex.html">العقد النفسية</a>
+  <a href="family.html">الأسرة والمشاعر</a>
+  <a href="solutions.html">التوعية و الحلول</a>
+  <a href="activities.html">الأنشطة الداعمة</a>
+  <a href="interaction.html">التفاعل</a>
+  <a href="123.html" class="active">إحصائيات المشروع</a>
+</nav>
+   <audio id="bgMusic" loop hidden>
+  <source src="the-sound-of-summer-raindrops-in-the-forest (1).mp3" type="audio/mpeg">
+  متصفحك لا يدعم تشغيل الصوت.
+</audio>
+  
+<!-- ✦ قسم إحصائيات المشروع -->
+<section id="statistics">
+  <h1 class="main-title">النتائج التي توصل إليها المشروع  </h1>
+
+  <!-- العنوان الفرعي الأول (الصور عموديًا) -->
+  <h2 class="sub-title">نتائج الاستبيان الرقمي للفئة العمرية (15-18)</h2>
+  <div class="images-column">
+    <img src="stat1.png" alt="إحصائية 1" class="stat-image">
+    <img src="stat2.png" alt="إحصائية 2" class="stat-image">
+    <img src="stat3.png" alt="إحصائية 3" class="stat-image">
+  </div>
+
+  <!-- العنوان الفرعي الثاني -->
+  <h2 class="sub-title">الاستبيان الورقي للفئة العمرية (15-18)</h2>
+  <img src="paper1.png" alt="إحصائية ورقية" class="stat-image">
+    
+<!-- العنوان الفرعي الرابع (الصور عموديًا) -->
+  <h2 class="sub-title">نتائج الاستبيان الورقي للفئة العمرية (15-18)</h2>
+  <div class="images-column">
+    <img src="stat19-1.png" alt="إحصائية 19-30" class="stat-image" style="width:700px;">
+    <img src="stat19-2.png" alt="إحصائية 19-30" class="stat-image" style="width:700px;">
+    <img src="stat19-3.png" alt="إحصائية 19-30" class="stat-image" style="width:700px;">
+    <img src="stat19-4.png" alt="إحصائية 19-30" class="stat-image" style="width:700px;">
+  </div>
+    
+  <!-- العنوان الفرعي الثالث -->
+  <h2 class="sub-title">
+نتائج الاستبيان الرقمي للفئة العمرية (19-30)</h2>
+  <img src="paper2.png" alt="نتائج ورقية" class="stat-image">
+
+  
+</section>
+
+<script>
+  const hamburger = document.querySelector('.hamburger-menu');
+  const sideMenu = document.querySelector('.side-menu');
+
+  hamburger.addEventListener('click', () => {
+    sideMenu.classList.toggle('active');
+  });
+</script>
+
+</body>
+</html>

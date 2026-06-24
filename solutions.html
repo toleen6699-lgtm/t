@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <title>التوعية والحلول</title>
+  <style>
+    body {
+      font-family: "Tahoma", sans-serif;
+      text-align: center;
+      margin: 0;
+      height: 100vh;
+      background-image: url('0af502fc7c2eb75218107449d06aca03.jpg'); /* ✨ ضعي هنا الخلفية التي اخترتها */
+      background-size: cover;
+      background-position: center;
+      position: relative;
+      transition: background-color 0.5s ease; /* ✨ لتغيير الخلفية بسلاسة */
+    }
+
+    /* طبقة شفافة */
+    .overlay {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background-color: rgba(255, 255, 255, 0.27);
+      z-index: 1;
+    }
+
+    /* الشريط العلوي */
+    .navbar {
+      width: 100%;
+      background-color: #2c3e50;
+      display: flex;
+      justify-content: center;
+      flex-direction: row-reverse;
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: 2;
+    }
+    .navbar a {
+      color: #fff;
+      padding: 14px 20px;
+      text-decoration: none;
+      font-size: 16px;
+      transition: background 0.3s;
+    }
+    .navbar a:hover { background-color: #1abc9c; }
+    .navbar a.active { background-color: #e67e22; border-bottom: 3px solid #fff; }
+
+    /* زر اكتشف أكثر */
+    #discoverBtn {
+      margin-top: 200px;
+      padding: 20px 40px;
+      border: none;
+      border-radius: 40px;
+      background: linear-gradient(135deg, #3498db, #2980b9);
+      color: #fff;
+      font-size: 22px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: opacity 0.5s ease; /* ✨ للتلاشي */
+      z-index: 2;
+      position: relative;
+    }
+
+    /* الجملة */
+    #question {
+      margin-top: 91px;
+      font-size: 24px;
+      font-weight: bold;
+      opacity: 0; /* ✨ تبدأ مخفية */
+      transition: opacity 0.5s ease;
+      z-index: 2;
+      position: relative;
+    }
+
+    /* البطاقات */
+    .choice-container {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      margin-top: 20px;
+      opacity: 0; /* ✨ تبدأ مخفية */
+      transition: opacity 0.5s ease;
+      z-index: 2;
+      position: relative;
+    }
+    .choice-card {
+      padding: 20px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: bold;
+      color: #333;
+      transition: 0.3s;
+    }
+    .choice-card:hover { transform: scale(1.05); }
+
+    /* ألوان المشاعر */
+    .sad { background-color: #add8e6; }     /* أزرق فاتح */
+    .angry { background-color: #f08080; }   /* أحمر فاتح */
+    .stressed { background-color: #f4a460; }/* برتقالي فاتح */
+    .anxiety { background-color: #90ee90; } /* أخضر فاتح */
+
+    /* زر تأكيد */
+    #confirmBtn {
+      margin-top: 20px;
+      padding: 12px 25px;
+      border: none;
+      border-radius: 30px;
+      background: linear-gradient(135deg, #e67e22, #d35400);
+      color: #fff;
+      font-size: 18px;
+      font-weight: bold;
+      cursor: pointer;
+      display: none;
+      z-index: 2;
+      position: relative;
+    }
+
+    /* النصائح */
+    #tipsSection {
+      margin-top: 30px;
+      display: none;
+      z-index: 2;
+      position: relative;
+    }
+    .tip-card {
+      background-color: #fafafa;
+      border-radius: 10px;
+      padding: 15px;
+      margin: 10px;
+      display: inline-block;
+      width: 200px;
+      text-align: center;
+      font-weight: bold;
+    }
+    .hamburger-menu {
+  position: fixed;
+  top: 20px;
+  left: 20px;
+  cursor: pointer;
+  z-index: 1000;
+}
+.hamburger-menu span {
+  display: block;
+  width: 30px;
+  height: 4px;
+  margin: 6px;
+  background: #000;
+}
+
+.side-menu {
+  position: fixed;
+  top: 0;
+  right: -250px;
+  width: 250px;
+  height: 100%;
+  background: #2c3e50; /* اللون الداكن */
+  transition: right 0.3s ease;
+  padding-top: 60px;
+  z-index: 999;
+}
+.side-menu a {
+  display: block;
+  padding: 15px;
+  text-decoration: none;
+  color: #fff; /* النص أبيض */
+}
+.side-menu a:hover {
+  background: #34495e; /* درجة أفتح عند المرور */
+}
+.side-menu a.active {
+  background: #e67e22; /* البرتقالي */
+  color: #fff;         /* الكلمة تبقى بيضاء */
+  font-weight: bold;
+}
+.side-menu.active {
+  right: 0;
+}
+
+  </style>
+</head>
+<body>
+    <audio id="bgMusic" loop hidden>
+  <source src="the-sound-of-summer-raindrops-in-the-forest (1).mp3" type="audio/mpeg">
+  متصفحك لا يدعم تشغيل الصوت.
+</audio>
+
+  <!-- طبقة شفافة -->
+  <div class="overlay"></div>
+
+  <!-- زر الثلاث خطوط -->
+<div class="hamburger-menu">
+  <span></span>
+  <span></span>
+  <span></span>
+</div>
+
+<!-- القائمة الجانبية -->
+<nav class="side-menu">
+  <a href="index.html">الصفحة الرئيسية</a>
+  <a href="project.html">عن المشروع</a>
+  <a href="complex.html">العقد النفسية</a>
+  <a href="family.html">الأسرة والمشاعر</a>
+  <a href="solutions.html" class="active">التوعية و الحلول</a>
+  <a href="activities.html">الأنشطة الداعمة</a>
+  <a href="interaction.html">التفاعل</a>
+  <a href="123.html">إحصائيات المشروع</a>
+</nav>
+
+  <!-- زر اكتشف أكثر -->
+  <button id="discoverBtn">اكتشف أكثر</button>
+
+  <!-- الجملة -->
+  <p id="question">نصائح تنفذها عندما تشعر ب _____</p>
+
+  <!-- البطاقات -->
+  <div class="choice-container">
+    <div class="choice-card sad" data-word="الحزن">الحزن</div>
+    <div class="choice-card angry" data-word="الغضب">الغضب</div>
+    <div class="choice-card stressed" data-word="التوتر">التوتر</div>
+    <div class="choice-card anxiety" data-word="القلق">القلق</div>
+  </div>
+
+  <!-- زر تأكيد -->
+  <button id="confirmBtn">تأكيد</button>
+
+  <!-- النصائح -->
+  <div id="tipsSection"></div>
+
+  <script>
+  document.addEventListener("click", function() {
+    const audio = document.getElementById("bgMusic");
+    if (audio.paused) {
+      audio.play();
+    }
+  });
+   let selectedWord = "";
+
+// عند الضغط على زر اكتشف أكثر
+document.getElementById("discoverBtn").onclick = () => {
+  document.getElementById("discoverBtn").style.opacity = 0;
+  setTimeout(() => {
+    document.getElementById("discoverBtn").style.display = "none";
+    document.body.style.backgroundImage = "none";
+    document.body.style.backgroundColor = "#ffffff";
+    document.getElementById("question").style.opacity = 1;
+    document.querySelector(".choice-container").style.opacity = 1;
+  }, 500);
+};
+
+// عند اختيار بطاقة
+document.querySelectorAll(".choice-card").forEach(card => {
+  card.addEventListener("click", () => {
+    selectedWord = card.dataset.word;
+    document.getElementById("question").innerText = "نصائح تنفذها عندما تشعر ب " + selectedWord;
+
+    // تغيير الخلفية حسب الشعور
+    if (selectedWord === "الحزن") {
+      document.body.style.backgroundColor = "#add8e6";
+    } else if (selectedWord === "الغضب") {
+      document.body.style.backgroundColor = "#f08080";
+    } else if (selectedWord === "التوتر") {
+      document.body.style.backgroundColor = "#f4a460";
+    } else if (selectedWord === "القلق") {
+      document.body.style.backgroundColor = "#90ee90";
+    }
+
+    document.getElementById("confirmBtn").style.display = "inline-block";
+  });
+});
+
+// عند الضغط على زر تأكيد
+document.getElementById("confirmBtn").onclick = () => {
+  const tipsSection = document.getElementById("tipsSection");
+  tipsSection.innerHTML = "";
+  tipsSection.style.display = "block";
+
+  let tips = [];
+
+  if (selectedWord === "الحزن") {
+    tips = [
+      "البكاء يخفف الضغط النفسي","التحدث مع صديق داعم","الرياضة تزيد الإندورفين",
+      "الرسم يفرغ المشاعر","النوم الكافي يعيد التوازن","الكتابة تساعد على الفهم",
+      "الضحك يغير المزاج","التعرض للشمس يحسن المعنويات","مساعدة الآخرين ترفع المعنويات",
+      "التأمل يقلل القلق","التنفس العميق يخفف التوتر","الغذاء الصحي يحسن المزاج",
+      "تقليل العزلة يقلل الحزن","طلب الدعم النفسي يعزز التعافي","الاستماع لموسيقى مريحة"
+    ];
+  } else if (selectedWord === "الغضب") {
+    tips = [
+      "العد حتى عشرة","التنفس العميق","الابتعاد عن الموقف","الرياضة تفرغ الطاقة",
+      "الكتابة عن السبب","الاستحمام بالماء الدافئ","الضحك يغير المزاج","النوم الجيد يقلل العصبية",
+      "التأمل يعيد التوازن","التحدث بصدق يقلل الاحتقان","تقليل الكافيين","ممارسة هواية",
+      "التفكير في النتائج","الاستماع لموسيقى هادئة","طلب الدعم النفسي"
+    ];
+  } else if (selectedWord === "التوتر") {
+    tips = [
+      "تنظيم الوقت","النوم الكافي","المشي السريع","شرب الماء","الضحك يفرز الإندورفين",
+      "التأمل يخفض ضربات القلب","الكتابة تقلل الضغط","الاستماع للموسيقى","أخذ استراحة قصيرة",
+      "تقليل الكافيين","التعرض للشمس","التحدث مع صديق","ممارسة الرياضة","التنفس البطيء",
+      "الضحك مع الأصدقاء"
+    ];
+  } else if (selectedWord === "القلق") {
+    tips = [
+      "التأمل","تقليل الكافيين","التركيز على اللحظة الحالية","النوم الكافي","الرياضة تخفض هرمونات القلق",
+      "الكتابة عن الأفكار","الاستماع لموسيقى هادئة","التحدث مع صديق","التعرض للشمس","الضحك يفرز الإندورفين",
+      "التفكير الإيجابي","ممارسة هواية","الاستحمام بالماء الدافئ","طلب الدعم النفسي","التنفس البطيء يخفض ضربات القلب"
+    ];
+  }
+
+  tips.forEach(t => {
+    const tipCard = document.createElement("div");
+    tipCard.className = "tip-card";
+    tipCard.innerText = t;
+    tipsSection.appendChild(tipCard);
+  });
+};
+      const hamburger = document.querySelector('.hamburger-menu');
+  const sideMenu = document.querySelector('.side-menu');
+
+  hamburger.addEventListener('click', () => {
+    sideMenu.classList.toggle('active');
+  });
+  </script>
+</body>
+</html>

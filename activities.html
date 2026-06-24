@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <title>الأنشطة الداعمة</title>
+  <style>
+    body {
+      font-family: "Tahoma", sans-serif;
+      text-align: center;
+      background-color: #f0f0f0;
+      transition: background-color 0.5s ease;
+      margin: 0;
+      padding-top: 60px;
+    }
+
+    .navbar {
+      width: 100%;
+      background-color: #2c3e50;
+      display: flex;
+      justify-content: center;
+      flex-direction: row-reverse;
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: 100;
+    }
+    .navbar a {
+      color: #fff;
+      padding: 14px 20px;
+      text-decoration: none;
+      font-size: 16px;
+    }
+    .navbar a.active {
+      background-color: #e67e22;
+      border-bottom: 3px solid #fff;
+    }
+
+    .mood-container {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin: 30px auto;
+      gap: 15px;
+      max-width: 600px;
+    }
+    .mood-box {
+      padding: 20px;
+      border-radius: 10px;
+      background: #ddd;
+      cursor: pointer;
+      transition: 0.3s;
+      min-width: 100px;
+    }
+    .mood-box:hover {
+      background: #ffc;
+      transform: scale(1.05);
+    }
+
+    #message {
+      margin-top: 30px;
+      font-size: 18px;
+      font-weight: bold;
+    }
+
+    #confirmBtn, #actionBtn {
+      margin-top: 20px;
+      padding: 12px 25px;
+      border: none;
+      border-radius: 30px;
+      color: #fff;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    }
+    #confirmBtn {
+      background: linear-gradient(135deg, #e67e22, #d35400);
+    }
+    #actionBtn {
+      background: linear-gradient(135deg, #1abc9c, #16a085);
+      display: none;
+    }
+
+    @keyframes breathe {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.8); }
+      100% { transform: scale(1); }
+    }
+    #circle {
+      width:100px; height:100px;
+      border-radius:50%;
+      background-color:#4CAF50;
+      margin:60px auto;
+      animation: breathe 6s infinite;
+    }
+    .activity {
+      display:none;
+      margin-top:40px;
+    }
+    #comfortMsg {
+      font-size:18px; font-weight:bold; padding:10px; border-radius:10px;
+    }
+    .hamburger-menu {
+  position: fixed;
+  top: 20px;
+  left: 20px;
+  cursor: pointer;
+  z-index: 1000;
+}
+.hamburger-menu span {
+  display: block;
+  width: 30px;
+  height: 4px;
+  margin: 6px;
+  background: #000;
+}
+
+.side-menu {
+  position: fixed;
+  top: 0;
+  right: -250px;
+  width: 250px;
+  height: 100%;
+  background: #2c3e50; /* اللون الداكن */
+  transition: right 0.3s ease;
+  padding-top: 60px;
+  z-index: 999;
+}
+.side-menu a {
+  display: block;
+  padding: 15px;
+  text-decoration: none;
+  color: #fff; /* النص أبيض */
+}
+.side-menu a:hover {
+  background: #34495e; /* درجة أفتح عند المرور */
+}
+.side-menu a.active {
+  background: #e67e22; /* البرتقالي */
+  color: #fff;         /* الكلمة تبقى بيضاء */
+  font-weight: bold;
+}
+.side-menu.active {
+  right: 0;
+}
+
+  </style>
+</head>
+<body>
+ <audio id="bgMusic" loop hidden>
+  <source src="the-sound-of-summer-raindrops-in-the-forest (1).mp3" type="audio/mpeg">
+  متصفحك لا يدعم تشغيل الصوت.
+</audio>
+  
+<!-- زر الثلاث خطوط -->
+<div class="hamburger-menu">
+  <span></span>
+  <span></span>
+  <span></span>
+</div>
+
+<!-- القائمة الجانبية -->
+<nav class="side-menu">
+  <a href="index.html">الصفحة الرئيسية</a>
+  <a href="project.html">عن المشروع</a>
+  <a href="complex.html">العقد النفسية </a>
+  <a href="family.html">الأسرة والمشاعر</a>
+  <a href="solutions.html">االتوعية و الحلول</a>
+  <a href="activities.html" class="active">الأنشطة الداعمة</a>
+  <a href="interaction.html">التفاعل</a>
+  <a href="123.html">إحصائيات المشروع</a>
+</nav>
+  <h2>كيف تشعر الآن؟</h2>
+  <div class="mood-container">
+    <div class="mood-box" data-mood="sad">😔 حزين</div>
+    <div class="mood-box" data-mood="stressed">😣 متوتر</div>
+    <div class="mood-box" data-mood="angry">😡 غاضب</div>
+    <div class="mood-box" data-mood="empty">😶 فارغ</div>
+    <div class="mood-box" data-mood="afraid">😟 خائف</div>
+    <div class="mood-box" data-mood="calm">🙂 هادئ</div>
+  </div>
+
+  <button id="confirmBtn">تأكيد الاختيار</button>
+  <div id="message"></div>
+  <button id="actionBtn"></button>
+
+  <!-- الأنشطة -->
+  <div id="breathingExercise" class="activity">
+    <h3>تمرين التنفس</h3>
+    <p>اتبع الدائرة: شهيق عند توسعها... زفير عند تقلصها</p>
+    <div id="circle"></div>
+  </div>
+
+  <div id="stressedActivity" class="activity">
+    <h3>دقيقة هدوء</h3>
+    <p id="timer">60</p>
+    <p id="tip"></p>
+  </div>
+
+  <div id="angryActivity" class="activity">
+    <h3>تفريغ المشاعر</h3>
+    <textarea id="angerText" placeholder="اكتب ما يزعجك هنا..." style="width:80%;height:100px;"></textarea><br>
+    <button onclick="document.getElementById('angerText').value=''">مسح النص</button>
+  </div>
+
+  <div id="emptyActivity" class="activity">
+    <h3>فكر معي</h3>
+    <p id="emptyQuestion">عبر عن الطقس بالقليل من الكلمات الخاصة</p>
+    <textarea id="emptyAnswer" style="width:80%;height:80px;"></textarea><br>
+    <button id="nextEmpty">إجابة</button>
+  </div>
+
+  <div id="afraidActivity" class="activity">
+    <h3>رسائل طمأنينة</h3>
+    <div id="comfortMsg"></div>
+    <button id="newComfort">رسالة جديدة</button>
+  </div>
+
+  <div id="calmActivity" class="activity">
+    <h3>حافظ على هدوئك</h3>
+    <p>اكتب 3 أشياء أنت ممتن لها الآن.</p>
+  </div>
+
+  <script>
+    let selectedMood = null;
+
+    const moods = {
+      sad: { bg: "#a3c4f3", msg: "الحزن شعور طبيعي، لا يعني أنك ضعيف.", btn: "تنفس معي", activity: "breathingExercise" },
+      stressed: { bg: "#b0bec5", msg: "التوتر مؤقت، حاول أن تهدأ.", btn: "دقيقة هدوء", activity: "stressedActivity" },
+      angry: { bg: "#ffcccc", msg: "الغضب طبيعي، لكن عبّر عنه بأمان.", btn: "تفريغ المشاعر", activity: "angryActivity" },
+      empty: { bg: "#eeeeee", msg: "الفراغ لا يعني أنك بلا قيمة.", btn: "فكر معي", activity: "emptyActivity" },
+      afraid: { bg: "#d1c4e9", msg: "الخوف طبيعي لكنه لا يحدد مستقبلك.", btn: "رسالة طمأنينة", activity: "afraidActivity" },
+      calm: { bg: "#c8e6c9", msg: "هدوؤك قوة… استمر بهذا التوازن.", btn: "حافظ على هذا الشعور", activity: "calmActivity" }
+    };
+
+    document.querySelectorAll(".mood-box").forEach(box => {
+      box.addEventListener("click", () => {
+        selectedMood = box.dataset.mood;
+      });
+    });
+
+    document.getElementById("confirmBtn").addEventListener("click", () => {
+      if (selectedMood) {
+        document.querySelectorAll(".activity").forEach(div => div.style.display = "none");
+        document.body.style.backgroundColor = moods[selectedMood].bg;
+        document.getElementById("message").innerText = moods[selectedMood].msg;
+        const actionBtn = document.getElementById("actionBtn");
+        actionBtn.innerText = moods[selectedMood].btn;
+        actionBtn.style.display = "inline-block";
+      } else {
+        alert("اختر شعورًا أولاً!");
+      }
+    });
+
+    document.getElementById("actionBtn").addEventListener("click", () => {
+      document.querySelectorAll(".activity").forEach(div => div.style.display = "none");
+      if (selectedMood) {
+        const activityId = moods[selectedMood].activity;
+        document.getElementById(activityId).style.display = "block";
+
+                // التوتر: عداد مع اقتراحات
+        if (selectedMood === "stressed") {
+          let time = 60;
+          const timerEl = document.getElementById("timer");
+          const tipEl = document.getElementById("tip");
+          const tips = [
+            "انظر حولك وابحث عن شيء بلون أزرق",
+            "خذ نفسًا عميقًا وأخرجه ببطء",
+            "أرخِ كتفيك وحرك رأسك بلطف"
+          ];
+          let tipIndex = 0;
+          
+ // أول رسالة تظهر مباشرة عند بدء العداد
+  tipEl.innerText = tips[tipIndex];
+  tipIndex++;
+          
+          const interval = setInterval(() => {
+            time--;
+            timerEl.innerText = time;
+            if (time % 20 === 0 && tipIndex < tips.length) {
+              tipEl.innerText = tips[tipIndex];
+              tipIndex++;
+            }
+            if (time <= 0) {
+              clearInterval(interval);
+              tipEl.innerText = "أحسنت! انتهت الدقيقة.";
+            }
+          }, 1000);
+        }
+
+        // الفراغ: أسئلة متتابعة
+        if (selectedMood === "empty") {
+          const questions = [
+            "عبر عن الطقس بالقليل من الكلمات الخاصة",
+            "ما الشيء الذي تتمنى حدوثه الآن؟",
+            "صف شعورك في هذه اللحظة بكلمة واحدة",
+            "اكتب شيئًا يجعلك تبتسم"
+          ];
+          let qIndex = 0;
+          const qEl = document.getElementById("emptyQuestion");
+          const ansEl = document.getElementById("emptyAnswer");
+          const nextBtn = document.getElementById("nextEmpty");
+
+          nextBtn.onclick = () => {
+            ansEl.value = ""; // مسح الإجابة السابقة
+            qIndex++;
+            if (qIndex < questions.length) {
+              qEl.innerText = questions[qIndex];
+            } else {
+              qEl.innerText = "أحسنت! لقد أنهيت الأسئلة.";
+              nextBtn.style.display = "none";
+            }
+          };
+        }
+
+        // الخوف: رسائل طمأنينة ملونة ومتعددة
+        if (selectedMood === "afraid") {
+          const messages = [
+            {text:"أنت بأمان الآن 🌸", color:"#ffeb3b"},
+            {text:"الخوف لا يحدد قيمتك 🌈", color:"#4caf50"},
+            {text:"أنت أقوى مما تظن 💪", color:"#03a9f4"},
+            {text:"كل شيء سيكون بخير ☀️", color:"#e91e63"}
+          ];
+          const msgEl = document.getElementById("comfortMsg");
+          const btn = document.getElementById("newComfort");
+
+          const showMsg = () => {
+            const random = messages[Math.floor(Math.random()*messages.length)];
+            msgEl.innerText = random.text;
+            msgEl.style.backgroundColor = random.color;
+          };
+
+          showMsg(); // أول رسالة
+          btn.onclick = showMsg;
+        }
+      }
+    });
+  
+  const hamburger = document.querySelector('.hamburger-menu');
+  const sideMenu = document.querySelector('.side-menu');
+
+  hamburger.addEventListener('click', () => {
+    sideMenu.classList.toggle('active');
+  });
+
+
+  </script>
+</body>
+</html>

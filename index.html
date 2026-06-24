@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <title>العقد النفسية</title>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --card-bg: rgba(255, 154, 158, 0.81);   /* لون خلفية البطاقات */
+      --card-text: #ffffff;         /* لون النص */
+      --button-bg: rgb(255, 103, 109);         /* لون زر انتقل للقسم */
+      --button-text: rgb(255, 255, 255);       /* لون نص الزر */
+    }
+
+    body {
+      font-family: 'Tajawal', sans-serif;
+      margin: 0;
+      padding: 0;
+      background: linear-gradient(135deg, rgba(255, 188, 236, 0.8), rgba(255, 157, 196, 0.74));
+      color: #333;
+    }
+
+    /* الصور الثابتة بالأعلى */
+    .top-background {
+      height: 90vh; /* مساحة أكبر للصور */
+      width: 100%;
+      background-size: cover;
+      background-position: center;
+      transition: background-image 2s ease-in-out;
+    }
+
+    /* شعار دائري */
+    .logo {
+      position: fixed;
+      top: 10px;
+      right: 10px;
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      border: 2px solid #333;
+      object-fit: cover;
+      z-index: 1000;
+    }
+
+    /* زر القائمة (hamburger) */
+    .menu-btn {
+      position: fixed;
+      top: 20px;
+      left: 20px;
+      width: 35px;
+      height: 25px;
+      cursor: pointer;
+      z-index: 1001;
+    }
+    .menu-btn span {
+      display: block;
+      height: 5px;
+      background: #333;
+      margin: 5px 0;
+      border-radius: 5px;
+    }
+
+    /* القائمة الجانبية */
+    .sidebar {
+      position: fixed;
+      top: 0;
+      right: -250px;
+      width: 250px;
+      height: 100%;
+      background: #2c3e50;
+      color: #fff;
+      transition: right 0.3s ease;
+      padding-top: 60px;
+      z-index: 1000;
+    }
+    .sidebar.active {
+      right: 0;
+    }
+    .sidebar a {
+      display: block;
+      padding: 15px;
+      color: #fff;
+      text-decoration: none;
+      transition: background 0.3s;
+    }
+    .sidebar a:hover {
+      background: #1abc9c;
+    }
+    .sidebar a.active {
+      background: #e67e22;
+    }
+
+    /* زر ابدأ الرحلة */
+    .start-btn {
+      display: block;
+      margin: 40px auto;
+      padding: 15px 30px;
+      background: #ff6d72;
+      color: #fff;
+      font-size: 22px;
+      font-weight: bold;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: transform 0.3s;
+    }
+    .start-btn:hover {
+      transform: scale(1.1);
+    }
+
+    /* رسائل الدعم */
+    .support-card {
+      background: linear-gradient(135deg, rgba(255, 154, 158, 0.8), rgba(250, 208, 196, 0.95));
+      color: #fff;
+      font-size: 22px;
+      font-weight: bold;
+      text-align: center;
+      padding: 20px;
+      margin: 30px auto;
+      border-radius: 12px;
+      cursor: pointer;
+      width: 60%;
+      transition: transform 0.3s;
+    }
+    .support-card:hover {
+      transform: scale(1.05);
+    }
+
+    .message-card {
+      margin: 20px auto;
+      padding: 20px;
+      border-radius: 12px;
+      font-size: 20px;
+      font-weight: bold;
+      color: #fff;
+      width: 60%;
+      text-align: center;
+      box-shadow: 0 0 15px rgba(0,0,0,0.2);
+      animation: fadeIn 0.5s ease-in-out;
+    }
+
+    @keyframes fadeIn {
+      from {opacity: 0;}
+      to {opacity: 1;}
+    }
+
+    /* البطاقات */
+    .cards {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin: 40px auto;
+      max-width: 1000px;
+    }
+    .card {
+      perspective: 1000px;
+      width: 45%;
+      margin: 25px; /* مسافة أكبر بين البطاقات */
+    }
+    .card-inner {
+      position: relative;
+      width: 100%;
+      height: 220px;
+      transition: transform 0.8s;
+      transform-style: preserve-3d;
+      cursor: pointer;
+    }
+    .card:hover .card-inner {
+      transform: rotateY(180deg);
+    }
+    .card-front, .card-back {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%;
+      height: 100%;
+      backface-visibility: hidden;
+      border-radius: 12px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+      background: var(--card-bg);
+      color: var(--card-text);
+      font-size: 24px; /* خط أكبر */
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 20px;
+    }
+    .card-back {
+      transform: rotateY(180deg);
+    }
+    .card button {
+      display: block;
+      margin: 25px auto 0 auto; /* زر أسفل البطاقة أكثر */
+      padding: 10px 15px;
+      background: var(--button-bg);
+      color: var(--button-text);
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    /* صندوق عداد الزوار */
+    .visitor-box {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #f8c8dc;
+      border: 1px solid #ccc;
+      border-radius: 10px;
+      padding: 10px 20px;
+      font-size: 16px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+      color: #000;
+    }
+  </style>
+</head>
+<body>
+   <audio id="bgMusic" loop hidden>
+  <source src="the-sound-of-summer-raindrops-in-the-forest (1).mp3" type="audio/mpeg">
+  متصفحك لا يدعم تشغيل الصوت.
+</audio>
+  <div class="top-background" id="topBackground"></div>
+
+  <img src="myimage.jpg" alt="شعار" class="logo">
+
+  <!-- زر القائمة -->
+  <div class="menu-btn" onclick="toggleMenu()">
+    <span></span>
+    <span></span>
+    <span></span>
+  </div>
+
+
+  <!-- القائمة الجانبية -->
+  <div class="sidebar" id="sidebar">
+    <a href="index.html" class="active">الصفحة الرئيسية</a>
+    <a href="project.html">عن المشروع</a>
+    <a href="complex.html">العقد النفسية</a>
+    <a href="family.html">الأسرة و المشاعر</a>
+    <a href="solutions.html">التوعية و الحلول</a>
+    <a href="activities.html">الأنشطة الداعمة</a>
+    <a href="interaction.html">التفاعل</a>
+     <a href="123.html">إحصائيات المشروع</a>
+  </div>
+
+  <!-- زر ابدأ الرحلة -->
+  <button class="start-btn" onclick="scrollToCards()">ابدأ الرحلة</button>
+
+  <!-- رسائل الدعم -->
+  <div class="support-card" onclick="showMessage()">
+    رسائل الدعم المعنوية
+  </div>
+  <div id="messageBox"></div>
+
+  <!-- البطاقات -->
+  <div class="cards" id="cards">
+    <!-- البطاقة 1 -->
+    <div class="card">
+      <div class="card-inner">
+        <div class="card-front"><h3>عن المشروع</h3></div>
+        <div class="card-back"><p>  هذا القسم يشرح فكرة المشروع وأهدافه و مراحله ودوره في المجتمع و يذكر القائمين عليه و ميزاتهم  </p></div>
+      </div>
+      <button onclick="location.href='project.html'">انتقل للقسم</button>
+    </div>
+
+      <!-- البطاقة 2 -->
+    <div class="card">
+      <div class="card-inner">
+        <div class="card-front"><h3>العقد النفسية</h3></div>
+        <div class="card-back"><p>هذا القسم يقدم معلومات أساسية عن العقد النفسية ويعرف بمحاور الدراسة وتأثيرها على الإنسان</p></div>
+      </div>
+      <button onclick="location.href='complex.html'">انتقل للقسم</button>
+    </div>
+
+    <!-- البطاقة 3 -->
+    <div class="card">
+      <div class="card-inner">
+        <div class="card-front"><h3>الأسرة و المشاعر</h3></div>
+        <div class="card-back"><p>هذا القسم يوضح العلاقة بين الكلمات التي تكررها الأسرة و كيف تؤثر على الفرد</p></div>
+      </div>
+      <button onclick="location.href='family.html'">انتقل للقسم</button>
+    </div>
+
+    <!-- البطاقة 4 -->
+    <div class="card">
+      <div class="card-inner">
+        <div class="card-front"><h3>التوعية و الحلول</h3></div>
+        <div class="card-back"><p>هذا القسم يقدم الكثير من الحلول و النصائح للتعامل مع المشاعر المختلفة </p></div>
+      </div>
+      <button onclick="location.href='solutions.html'">انتقل للقسم</button>
+    </div>
+
+    <!-- البطاقة 5 -->
+    <div class="card">
+      <div class="card-inner">
+        <div class="card-front"><h3>الأنشطة الداعمة</h3></div>
+        <div class="card-back"><p> هذا القسم يحتوي على أنشطة متنوعة و فريدة للتعامل مع المشاعر </p></div>
+      </div>
+      <button onclick="location.href='activities.html'">انتقل للقسم</button>
+    </div>
+
+    <!-- البطاقة 6 -->
+    <div class="card">
+      <div class="card-inner">
+        <div class="card-front"><h3>التفاعل</h3></div>
+        <div class="card-back"><p>هذا القسم يوفر مساحة لتفريغ الافكار و الخواطر بالاضافة الى ارقام جهات للتواصل معها بخصوص الحالات النفسية </p></div>
+      </div>
+      <button onclick="location.href='interaction.html'">انتقل للقسم</button>
+    </div>
+  </div> <!-- نهاية البطاقات -->
+
+  <!-- صندوق عداد الزوار -->
+  <div class="visitor-box">
+    عدد الزوار: <span id="visitorCount">0</span>
+  </div>
+
+  <script>
+    // فتح وإغلاق القائمة الجانبية
+    function toggleMenu() {
+      document.getElementById("sidebar").classList.toggle("active");
+    }
+
+    // زر ابدأ الرحلة ينزل للبطاقات
+    function scrollToCards() {
+      document.getElementById("cards").scrollIntoView({ behavior: "smooth" });
+    }
+
+    // رسائل الدعم
+    const messages = [
+      "أنتِ أقوى مما تظنين، ثقي بنفسك.",
+      "كل يوم جديد فرصة لتبدأي من جديد.",
+      "تذكري أن التحديات تصنع منكِ شخصية أكثر صلابة.",
+      "ابتسامتك قادرة على تغيير يومك ويوم من حولك.",
+      "لا أحد يستطيع أن يسلبك قيمتك، أنتِ فريدة."
+    ];
+
+    const colors = [
+      "linear-gradient(135deg, #ff9a9e, #fad0c4)",
+      "linear-gradient(135deg, #a18cd1, #fbc2eb)",
+      "linear-gradient(135deg, #84fab0, #8fd3f4)"
+    ];
+
+    function showMessage() {
+      const randomIndex = Math.floor(Math.random() * messages.length);
+      const randomColor = colors[Math.floor(Math.random() * colors.length)];
+      const messageBox = document.getElementById("messageBox");
+
+      messageBox.innerHTML = `
+        <div class="message-card" style="background:${randomColor}">
+          ${messages[randomIndex]}
+        </div>
+      `;
+    }
+
+    // عداد الزوار باستخدام localStorage
+    let count = localStorage.getItem("visitorCount");
+    if (!count) {
+      count = 0;
+    } else {
+      count = parseInt(count);
+    }
+    count++;
+    localStorage.setItem("visitorCount", count);
+    document.getElementById("visitorCount").textContent = count;
+
+    // الصور الثابتة في الأعلى (تتغير كل 5 ثواني)
+    const images = [
+      "703810966_964250913029258_2016369658110698709_n.jpg",
+      "696346212_780138435065445_9156806667606813773_n.jpg",
+      "702271909_4426129517607578_5982158289985787891_n.jpg",
+    ];
+    let index = 0;
+    function changeBackground() {
+      document.getElementById("topBackground").style.backgroundImage = `url('${images[index]}')`;
+      index = (index + 1) % images.length;
+    }
+    changeBackground();
+    setInterval(changeBackground, 5000);
+  </script>
+</body>
+</html>

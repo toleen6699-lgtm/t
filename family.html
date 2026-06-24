@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <title>الأسرة والمشاعر</title>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700&display=swap" rel="stylesheet">
+   <style>
+     body {
+  font-family: 'Tajawal', sans-serif;
+  margin: 0;
+  padding: 0;
+  height: 100vh;
+  background-image: url('door.jpg'); /* ← صورة الباب */
+  background-size: cover;
+  background-position: center;
+  overflow: hidden;
+  transition: background-image 2s ease;
+}
+
+/* الشريط العلوي */
+.navbar {
+  width: 100%;
+  background-color: #2c3e50;
+  display: flex;
+  justify-content: center;
+   flex-direction: row-reverse;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 100;
+}
+.navbar a {
+  color: #fff;
+  padding: 14px 20px;
+  text-decoration: none;
+  font-size: 16px;
+  transition: background 0.3s;
+}
+.navbar a:hover { background-color: #1abc9c; }
+.navbar a.active { background-color: #e67e22; }
+
+/* الكلمات العائمة */
+.word {
+  position: absolute;
+  font-size: 32px;
+  color: rgba(0,0,0,0.3);
+  opacity: 0;
+  transition: opacity 1.5s ease;
+  white-space: nowrap;
+}
+
+/* الجملة الكبيرة */
+#quote {
+  position: absolute;
+  top: 40%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 42px;
+  color: #000;
+  opacity: 0;
+  transition: opacity 2s ease;
+  z-index: 50;
+  text-align: center;
+}
+
+/* زر ادخل الغرفة */
+#enterRoom {
+  position: absolute;
+  top: 55%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 28px;
+  color: #fff;
+  background: rgba(0,0,0,0.6);
+  padding: 15px 30px;
+  border-radius: 10px;
+  cursor: pointer;
+  display: none;
+  opacity: 0;
+  transition: opacity 1s ease;
+  z-index: 60;
+}
+
+/* البطاقات */
+.card {
+  width: 160px;
+  height: 100px;
+  perspective: 1000px;
+  position: absolute; /* ← يمكنك تعديل أماكنها بحرية */
+  cursor: pointer;
+  display: none;
+}
+.card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.8s;
+  transform-style: preserve-3d;
+}
+.card.flipped .card-inner {
+  transform: rotateY(180deg);
+}
+.card-front, .card-back {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  font-size: 16px;
+  text-align: center;
+  padding: 10px;
+  transition: box-shadow 0.3s;
+}
+
+/* البطاقات السلبية */
+.negative .card-front {
+  background: #000;
+  color: #fff;
+}
+.negative .card-back {
+  background: #000;
+  color: #fff;
+  transform: rotateY(180deg);
+}
+
+/* البطاقات الإيجابية */
+.positive .card-front {
+  background: #fff;
+  color: #000;
+  border: 2px solid #000;
+}
+.positive .card-back {
+  background: #fff;
+  color: #000;
+  transform: rotateY(180deg);
+}
+
+/* تأثير التوهج عند المرور أو النقر */
+.card:hover .card-front,
+.card:hover .card-back,
+.card:active .card-front,
+.card:active .card-back {
+  box-shadow: 0 0 20px rgba(255, 215, 0, 0.8);
+}
+
+/* النصوص التوضيحية */
+.info-text {
+  text-align: center;
+  font-weight: bold;
+  margin-top: 20px;
+  font-size: 18px;
+}
+.info-negative { color: #000; }
+.info-positive { color: #000; }
+     .hamburger-menu {
+  position: fixed;
+  top: 20px;
+  left: 20px;
+  cursor: pointer;
+  z-index: 1000;
+}
+.hamburger-menu span {
+  display: block;
+  width: 30px;
+  height: 4px;
+  margin: 6px;
+  background: #000;
+}
+
+.side-menu {
+  position: fixed;
+  top: 0;
+  right: -250px;
+  width: 250px;
+  height: 100%;
+  background: #2c3e50; /* اللون الداكن */
+  transition: right 0.3s ease;
+  padding-top: 60px;
+  z-index: 999;
+}
+.side-menu a {
+  display: block;
+  padding: 15px;
+  text-decoration: none;
+  color: #fff; /* النص أبيض */
+}
+.side-menu a:hover {
+  background: #34495e; /* درجة أفتح عند المرور */
+}
+.side-menu a.active {
+  background: #e67e22; /* البرتقالي */
+  color: #fff;         /* الكلمة تبقى بيضاء */
+  font-weight: bold;
+}
+.side-menu.active {
+  right: 0;
+}
+
+</style>
+</head>
+<body>
+ <audio id="bgMusic" loop hidden>
+  <source src="the-sound-of-summer-raindrops-in-the-forest (1).mp3" type="audio/mpeg">
+  متصفحك لا يدعم تشغيل الصوت.
+</audio>
+
+ <!-- زر الثلاث خطوط -->
+<div class="hamburger-menu">
+  <span></span>
+  <span></span>
+  <span></span>
+</div>
+
+<!-- القائمة الجانبية -->
+<nav class="side-menu">
+  <a href="index.html">الصفحة الرئيسية</a>
+  <a href="project.html">عن المشروع</a>
+  <a href="complex.html">العقد النفسية </a>
+  <a href="family.html" class="active">الأسرة والمشاعر</a>
+  <a href="solutions.html">االتوعية و الحلول</a>
+  <a href="activities.html">الأنشطة الداعمة</a>
+  <a href="interaction.html">التفاعل</a>
+  <a href="123.html">إحصائيات المشروع</a>
+</nav>
+
+  <!-- الجملة الكبيرة -->
+  <div id="quote">بعض الأبواب لا يمكننا اغلاقها</div>
+
+  <!-- زر ادخل الغرفة -->
+  <div id="enterRoom">ادخل الغرفة</div>
+
+ <!-- النص التوضيحي للبطاقات السلبية -->
+<p id="negativeText" style="display:none; font-weight:bold; font-size:20px; color:black; text-align:center; position:absolute; top:452px; left:75%; transform:translateX(-50%);">
+  انقر لتتعرف الآثار السلبية التي تنتج من تكرار هذه الكلمات السلبية على طفلك
+</p>
+
+<!-- البطاقات السلبية -->
+<div id="negativeCards">
+  <div class="card negative" style="top:70px; left:1200px; width:132px; height:75px; font-size:18px;">
+    <div class="card-inner">
+      <div class="card-front">اسكت</div>
+      <div class="card-back">يتعلم الطفل أن صوته غير مهم، فيفقد الثقة في التعبير عن نفسه</div>
+    </div>
+  </div>
+</div>
+  
+  <div class="card negative" style="top:150px; left:1000px; width:132px; height:75px; font-size:5px;">
+    <div class="card-inner">
+      <div class="card-front">لا تبكي</div>
+      <div class="card-back">يعتقد أن التعبير عن المشاعر ضعف، فيبدأ بكبتها مما يؤدي إلى سوء الفهم لاحقًا</div>
+    </div>
+  </div>
+   <div class="card negative" style="top:70px; left:800px; width:132px; height:75px; font-size:18px;">
+    <div class="card-inner">
+      <div class="card-front">فاشل</div>
+      <div class="card-back">يشعر بالعجز المستمر، ويطور خوفًا من المحاولة أو مواجهة التحديات</div>
+    </div>
+  </div>
+ <div class="card negative" style="top:200px; left:1200px; width:132px; height:75px; font-size:18px;">
+    <div class="card-inner">
+      <div class="card-front">جبان</div>
+      <div class="card-back">يترسخ داخله أنه ضعيف، فيتجنب المواقف الجديدة ويخاف من المواجهة</div>
+    </div>
+  </div>
+   <div class="card negative" style="top:200px; left:800px; width:132px; height:75px; font-size:18px;">
+    <div class="card-inner">
+      <div class="card-front">غريب</div>
+      <div class="card-back">يشعر بالانعزال عن الآخرين، ويطور إحساسًا بعدم الانتماء</div>
+    </div>
+  </div>
+   <div class="card negative" style="top:280px; left:1000px; width:132px; height:75px; font-size:18px;">
+    <div class="card-inner">
+      <div class="card-front">مزعج</div>
+      <div class="card-back">يظن أنه عبء على الآخرين، فيبدأ بالانسحاب الاجتماعي</div>
+    </div>
+  </div>
+   <div class="card negative" style="top:332px; left:1200px; width:132px; height:75px; font-size:18px;">
+    <div class="card-inner">
+      <div class="card-front">احمق</div>
+      <div class="card-back">يعتقد أنه غير ذكي، فيفقد الحافز للتعلم أو التطور</div>
+    </div>
+  </div>
+  <div class="card negative" style="top:330px; left:801px; width:132px; height:75px; font-size:18px;">
+    <div class="card-inner">
+      <div class="card-front">غير مهم</div>
+      <div class="card-back">يشعر أنه بلا قيمة، مما يؤدي إلى ضعف تقدير الذات</div>
+    </div>
+  </div>
+<!-- النص التوضيحي للبطاقات الإيجابية -->
+<p id="positiveText" style="display:none; font-weight:bold; font-size:20px; color:black; text-align:center; position:absolute; bottom:100px; left:25%; transform:translateX(-50%);">
+  انقر لتتعرف الآثار الإيجابية التي تنتج من تكرار هذه الكلمات على طفلك
+</p>
+
+<!-- البطاقات الإيجابية -->
+<div id="positiveCards">
+  <div class="card positive" style="top:70px; left:80px; width:132px; height:75px; font-size:18px;">
+    <div class="card-inner">
+      <div class="card-front">ذكي</div>
+      <div class="card-back">يشعر أن قدراته العقلية محل تقدير، فيزداد حافزه للتعلم والتطور</div>
+    </div>
+  </div>
+
+  <div class="card positive" style="top:70px; left:480px; width:132px; height:75px; font-size:18px;">
+    <div class="card-inner">
+      <div class="card-front">شجاع</div>
+      <div class="card-back">يتعلم مواجهة التحديات بثقة، ويطور مهاراته في حل المشكلات</div>
+    </div>
+  </div>
+   <div class="card positive" style="top:150px; left:280px; width:132px; height:75px; font-size:18px;">
+    <div class="card-inner">
+      <div class="card-front">مميز</div>
+      <div class="card-back">يدرك أنه مختلف بطريقة جميلة، فيبني هوية قوية وإبداعية </div>
+    </div>
+  </div>
+   <div class="card positive" style="top:200px; left:80px; width:132px; height:75px; font-size:18px;">
+    <div class="card-inner">
+      <div class="card-front">مهم</div>
+      <div class="card-back">يشعر أن له قيمة في الأسرة والمجتمع فيزداد احترامه لذاته</div>
+    </div>
+  </div>
+   <div class="card positive" style="top:200px; left:480px; width:132px; height:75px; font-size:18px;">
+    <div class="card-inner">
+      <div class="card-front">ناجح</div>
+      <div class="card-back"> يكتسب الثقة بقدراته ويستمر في السعي نحو أهدافه</div>
+    </div>
+  </div>
+   <div class="card positive" style="top:280px; left:281px; width:132px; height:75px; font-size:18px;">
+    <div class="card-inner">
+      <div class="card-front">محبوب</div>
+      <div class="card-back">يشعر بالقبول والدعم مما يعزز روابطه الاجتماعية</div>
+    </div>
+  </div>
+   <div class="card positive" style="top:332px; left:480px; width:132px; height:75px; font-size:18px;">
+    <div class="card-inner">
+      <div class="card-front">تحدث </div>
+      <div class="card-back">يتعلم أن صوته مسموع وله أثر، فينمو بقدرة على الحوار والمشاركة</div>
+    </div>
+  </div>
+   <div class="card positive" style="top:332px; left:80px; width:132px; height:75px; font-size:9px;">
+    <div class="card-inner">
+      <div class="card-front">ما رأيك</div>
+      <div class="card-back">يشعر أن رأيه مهم ومسموع، فيتعلم التعبير عن نفسه بثقة ويطور مهارات الحوار والمشاركة</div>
+    </div>
+  </div>
+</div>
+<script>
+  // قائمة الكلمات السلبية
+  const wordsList = [
+    "اسكت","لا تبكي","أنت حساس","محتقر","مغفل","مخطئ","فاشل","مكروه","ممل","جبان",
+    "غريب","مزعج","أحمق","غير مهم","مستفز","مختلف","بائس","ثقيل","مكسور","مهمش"
+  ];
+
+  const wordsElements = [];
+
+  // إنشاء الكلمات في أماكن عشوائية
+  wordsList.forEach((txt, i) => {
+    const word = document.createElement("div");
+    word.className = "word";
+    word.textContent = txt;
+    word.style.left = Math.random() * (window.innerWidth - 100) + "px";
+    word.style.top = Math.random() * (window.innerHeight - 100) + "px";
+    document.body.appendChild(word);
+    wordsElements.push(word);
+
+    // إظهار تدريجي
+    setTimeout(() => { word.style.opacity = 1; }, i * 300);
+
+    // حركة الكلمات (ارتداد عن الحواف)
+    let x = parseFloat(word.style.left);
+    let y = parseFloat(word.style.top);
+    let dx = (Math.random() * 2 - 1) * 2;
+    let dy = (Math.random() * 2 - 1) * 2;
+
+    function move() {
+      x += dx;
+      y += dy;
+      if (x < 0 || x > window.innerWidth - 100) dx *= -1;
+      if (y < 0 || y > window.innerHeight - 50) dy *= -1;
+      word.style.left = x + "px";
+      word.style.top = y + "px";
+      requestAnimationFrame(move);
+    }
+    move();
+  });
+  // إظهار الجملة بعد انتهاء الكلمات
+  setTimeout(() => {
+    document.getElementById("quote").style.opacity = 1;
+  }, 4000);
+
+  // إظهار الزر بعد الجملة
+  setTimeout(() => {
+    const enterRoom = document.getElementById("enterRoom");
+    enterRoom.style.display = "block";
+    setTimeout(() => { enterRoom.style.opacity = 1; }, 100);
+  }, 7000);
+
+  // عند النقر على الزر
+  document.getElementById("enterRoom").onclick = () => {
+    // إخفاء الكلمات والجملة والزر
+    document.querySelectorAll('.word').forEach(w => w.style.opacity = 0);
+    document.getElementById("quote").style.opacity = 0;
+    document.getElementById("enterRoom").style.display = "none";
+
+    // تغيير الخلفية
+    document.body.style.backgroundImage = "url('childroom.jpg')";
+
+    // إظهار النصوص التوضيحية
+    document.getElementById("negativeText").style.display = "block";
+    document.getElementById("positiveText").style.display = "block";
+
+    // إظهار البطاقات
+    document.querySelectorAll('.card').forEach(card => {
+      card.style.display = "block";
+    });
+  };
+
+  // قلب البطاقة عند النقر
+  document.querySelectorAll('.card').forEach(card => {
+    card.addEventListener('click', () => {
+      card.classList.toggle('flipped');
+    });
+  });
+  
+  const hamburger = document.querySelector('.hamburger-menu');
+  const sideMenu = document.querySelector('.side-menu');
+
+  hamburger.addEventListener('click', () => {
+    sideMenu.classList.toggle('active');
+  });
+
+</script>
+</body>
+</html>

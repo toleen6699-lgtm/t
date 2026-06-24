@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <title>العقد النفسية</title>
+  <!-- استدعاء خط Tajawal -->
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Tajawal', sans-serif;
+      margin: 0;
+      padding: 0;
+      background-color: #ffffff;
+      line-height: 1.8;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* خلفية الكلمات العائمة */
+    .floating-words {
+      position: fixed;   /* تبقى ثابتة حتى مع التمرير */
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;       /* خلف المحتوى */
+      overflow: hidden;
+    }
+
+    .word {
+      position: absolute;
+      font-size: 40px;
+      color: rgba(100, 100, 100, 0.4); /* لون أغمق من السابق مع شفافية */
+      animation: float 15s infinite linear alternate;
+      white-space: nowrap;
+    }
+
+    /* حركة الكلمات: تصعد من أسفل لأعلى مع دوران */
+    @keyframes float {
+      from { transform: translateY(-100vh) rotate(-28deg); }
+      to { transform: translateY(100vh) rotate(25deg); }
+    }
+
+    h1 {
+      color: #5fadeb;    /* لون العنوان */
+      text-align: right;
+      font-size: 36px;
+      margin: 100px 40px 20px 40px;
+      opacity: 0;
+      animation: fadeMirage 2.5s ease forwards;
+    }
+
+    @keyframes fadeMirage {
+      0% { opacity: 0; filter: blur(10px); transform: translateX(30px); }
+      50% { opacity: 0.5; filter: blur(5px); }
+      100% { opacity: 1; filter: blur(0); transform: translateX(0); }
+    }
+
+    /* القائمة العلوية */
+    .navbar {
+      width: 100%;
+      background-color: #2c3e50;
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: 10;
+    }
+
+    .navbar a {
+      font-family: 'Tajawal', sans-serif;
+      color: #fff;
+      text-align: center;
+      padding: 14px 20px;
+      text-decoration: none;
+      font-size: 16px;
+      transition: background 0.3s, color 0.3s;
+    }
+
+    .navbar a:hover { background-color: #1abc9c; color: #000; }
+    .navbar a.active { background-color: #e67e22; color: #fff; }
+
+    /* الصندوق للنص */
+    .text-box {
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      padding: 20px;
+      background-color: rgba(136, 220, 243, 0.11); /* خلفية فاتحة */
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+      margin: 20px 40px;
+    }
+
+    .text-box p {
+      font-size: 18px;
+      color: #000000;
+      text-align: right;
+      line-height: 1.6;
+    }
+    .circle {
+  position: absolute;
+  width: 120px;
+  height: 120px;
+  background: rgba(0, 100, 255, 0.3);
+  border-radius: 50%;
+  cursor: pointer;
+  transform: translate(-50%, -50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.circle:hover {
+  background: rgba(0, 100, 255, 0.5);
+}
+
+.circle-label {
+  color: #fff;
+  font-size: 16px;
+  font-weight: bold;
+  text-align: center;
+}
+.circle {
+  position: absolute;
+  border-radius: 50%;       /* يحول الشكل لدائرة */
+  background-color: rgba(0, 150, 255, 0.6); /* لون شفاف */
+  width: 75px;              /* عرض الدائرة */
+  height: 75px;             /* ارتفاع الدائرة */
+}
+.hamburger-menu {
+  position: fixed;
+  top: 20px;
+  left: 20px;
+  cursor: pointer;
+  z-index: 1000;
+}
+.hamburger-menu span {
+  display: block;
+  width: 30px;
+  height: 4px;
+  margin: 6px;
+  background: #000;
+}
+
+.side-menu {
+  position: fixed;
+  top: 0;
+  right: -250px;
+  width: 250px;
+  height: 100%;
+  background: #2c3e50; /* اللون الداكن */
+  transition: right 0.3s ease;
+  padding-top: 60px;
+  z-index: 999;
+}
+.side-menu a {
+  display: block;
+  padding: 15px;
+  text-decoration: none;
+  color: #fff; /* النص أبيض */
+}
+.side-menu a:hover {
+  background: #34495e; /* درجة أفتح عند المرور */
+}
+.side-menu a.active {
+  background: #e67e22; /* البرتقالي */
+  color: #fff;         /* الكلمة تبقى بيضاء */
+  font-weight: bold;
+}
+.side-menu.active {
+  right: 0;
+}
+
+  </style>
+</head>
+<body>
+   <audio id="bgMusic" loop hidden>
+  <source src="the-sound-of-summer-raindrops-in-the-forest (1).mp3" type="audio/mpeg">
+  متصفحك لا يدعم تشغيل الصوت.
+</audio>
+
+  <!-- الكلمات العائمة -->
+  <div class="floating-words">
+    <div class="word" style="top:10%; left:31%;">خوف</div>
+    <div class="word" style="top:64%; left:47%;">قلق</div>
+    <div class="word" style="top:26%; left:82%;">توتر</div>
+    <div class="word" style="top:44%; left:51%;">اضطراب</div>
+    <div class="word" style="top:95%; left:38%;">رعب</div>
+    <div class="word" style="top:76%; left:14%;">هلع</div>
+    <div class="word" style="top:69%; left:26%;">ضغط</div>
+     <div class="word" style="top:1%; left:100%;">حيرة</div>
+    <div class="word" style="top:39%; left:20%;">ارتباك</div>
+    <div class="word" style="top:33%; left:61%;">ضياع</div>
+    <div class="word" style="top:82%; left:10%;">يأس</div>
+  </div>
+
+  <!-- زر الثلاث خطوط -->
+<div class="hamburger-menu">
+  <span></span>
+  <span></span>
+  <span></span>
+</div>
+
+<!-- القائمة الجانبية -->
+<nav class="side-menu">
+  <a href="index.html">الصفحة الرئيسية</a>
+  <a href="project.html">عن المشروع</a>
+  <a href="complex.html" class="active">العقد النفسية</a>
+  <a href="family.html">الأسرة والمشاعر</a>
+  <a href="solutions.html">التوعية و الحلول</a>
+  <a href="activities.html">الأنشطة الداعمة</a>
+  <a href="interaction.html">التفاعل</a>
+  <a href="123.html">إحصائيات المشروع</a>
+</nav>
+
+
+  <!-- العنوان -->
+  <h1> العقد النفسية✦</h1>
+  <div class="text-box">
+    <p>
+     .ليست جميع الجروح مرئية، فبعضها يسكن أعماق النفس بصمت، دون أن يترك أثرًا ظاهرًا على الجسد، لكنه ينعكس على طريقة التفكير والشعور والتعامل مع الحياة. ومن هنا يظهر مفهوم العُقَد النفسية بوصفه أحد أكثر المفاهيم ارتباطًا بتعقيد النفس البشرية وتراكم الخبرات والانفعالات داخلها<br><br>
+    . فالعُقَد النفسية لا تعني ضعف الشخصية كما يعتقد البعض، بل تعبّر عن صراعات داخلية ومشاعر وتجارب لم تُفهم أو تُحل بصورة صحية، فتبقى كامنة في أعماق الإنسان، تؤثر عليه بطريقة غير مباشرة، حتى وإن بدا متزنًا أو طبيعيًا من الخارج<br><br>
+      وقد اهتم علم النفس التحليلي بدراسة هذه الصراعات، حيث أشار <strong>Sigmund Freud</strong> إلى أن الإنسان يحمل داخله مشاعر وصراعات مكبوتة قد يستبعدها من وعيه، لكنها تستمر بالتأثير على سلوكه وانفعالاته بصورة خفية. كما أوضح <strong>Carl Jung</strong> أن العقدة النفسية ترتبط بخبرة انفعالية قوية تجعل بعض المشاعر والأفكار تعمل خارج نطاق الوعي الكامل.
+    </p>
+  </div>
+  <!-- ✦ كيف تبدأ العُقَد النفسية؟ -->
+<h1> كيف تبدأ العُقَد النفسية؟✦</h1>
+<div class="text-box">
+  <p style="text-align: right; line-height: 1.6;">
+   .في كثير من الأحيان، لا تبدأ العُقَد النفسية من الأحداث الكبرى فقط، بل قد تنشأ من مواقف صغيرة تتكرر باستمرار، خاصة في المراحل المبكرة من الحياة، حين يكون الإنسان أكثر حساسية للكلمات والمواقف وطريقة المعاملة<br><br>
+   :فقد يبدأ الأمر من<br>
+     شعور متكرر بعدم الفهم- <br>
+      الخوف من التعبير-<br>
+      التعرض للنقد المستمر-<br>
+    مقارنة الطفل بغيره بصورة دائمة-<br>
+    ”أو التقليل من مشاعره واعتبارها “مبالغ-<br><br>
+  .ومع مرور الوقت، تتحول هذه المواقف إلى مشاعر داخلية متراكمة تؤثر في نظرة الإنسان لنفسه وللآخرين، وقد تجعله أكثر خوفًا أو انعزالًا أو حساسية تجاه المواقف المختلفة<br><br>
+  .ولهذا، فإن البيئة الأسرية لا تؤثر فقط في سلوك الإنسان الظاهر، بل تساهم بصورة عميقة في تشكيل عالمه النفسي الداخلي
+  </p>
+</div>
+
+<!-- ✦ العلاقة بين كبت المشاعر والعُقَد النفسية -->
+<h1> العلاقة بين كبت المشاعر والعُقَد النفسية✦</h1>
+<div class="text-box">
+  <p style="text-align: right; line-height: 1.6;">
+  .تُعدّ المشاعر جزءًا طبيعيًا من تكوين الإنسان، لكن المشكلة لا تكمن في وجود المشاعر، بل في الطريقة التي يتعامل بها الإنسان معها<br><br>
+    فعندما يعتاد الفرد على إخفاء حزنه أو غضبه أو خوفه خوفًا من الرفض أو الانتقاد، تبدأ المشاعر بالتراكم داخله دون تفريغ صحي، مما يؤدي إلى ضغط نفسي داخلي قد يتحول مع الوقت إلى صراعات نفسية أكثر تعقيدًا.<br><br>
+    وقد أظهرت الدراسات النفسية أن كبت المشاعر يرتبط بارتفاع مستويات التوتر والقلق وضعف جودة العلاقات الاجتماعية، لأن الإنسان حين يفقد قدرته على التعبير، يصبح أقل قدرة على فهم ذاته والتواصل مع الآخرين بصورة متوازنة.<br><br>
+   .وفي بعض الأحيان، قد يعتاد الإنسان على إخفاء مشاعره إلى درجة يبدو فيها قويًا أو هادئًا أمام الآخرين، بينما يعيش داخليًا حالة من الصراع والضغط المستمر
+  </p>
+</div>
+  <!-- ✦ لماذا يصعب أحيانًا ملاحظة العُقَد النفسية؟ -->
+<h1> لماذا يصعب أحيانًا ملاحظة العُقَد النفسية؟✦</h1>
+<div class="text-box">
+  <p style="text-align: right; line-height: 1.6;">
+   :من أكثر ما يجعل العُقَد النفسية معقدة أنها لا تظهر دائمًا بصورة واضحة، فقد ينجح الإنسان في إخفاء ضعفه أو ألمه خلف<br><br>
+     الابتسام<br>
+     الثقة الظاهرية<br>
+     الصمت<br>
+     الانشغال الدائم<br><br>
+   .ولهذا، قد يبدو الشخص طبيعيًا من الخارج، بينما يعيش داخليًا مشاعر من القلق أو الخوف أو عدم الأمان لا يستطيع التعبير عنها بسهولة<br><br>
+   .كما أن بعض الأفراد قد لا يدركون أصل مشاعرهم أو سبب تصرفاتهم، لأن كثيرًا من هذه الصراعات يتكوّن بصورة تدريجية ويترسخ مع الوقت داخل اللاوعي النفسي
+  </p>
+</div>
+
+<!-- ✦ آثار العُقَد النفسية على حياة الإنسان -->
+<h1> آثار العُقَد النفسية على حياة الإنسان✦</h1>
+<div class="text-box">
+  <p style="text-align: right; line-height: 1.6;">
+   .لا تتوقف آثار العُقَد النفسية عند الجانب النفسي فقط، بل تمتد لتؤثر في طريقة عيش الإنسان وتفاعله مع العالم من حوله<br><br>
+   :فقد تؤثر على<br>
+    تقدير الذات-<br>
+    القدرة على اتخاذ القرارات-<br>
+    العلاقات الاجتماعية-<br>
+    التفاعل مع الآخرين-<br>
+   الشعور بالأمان-<br>
+    والثقة بالنفس-<br><br>
+   :كما قد تجعل الإنسان<br>
+    أكثر خوفًا من الفشل-<br>
+    أكثر حساسية للنقد-<br>
+    أكثر ميلًا للانعزال والتفكير الزائد-<br><br>
+   .وفي بعض الحالات، قد يعيش الفرد صراعًا داخليًا بين الصورة التي يحاول إظهارها للناس، وبين مشاعره الحقيقية التي يخفيها داخله
+  </p>
+</div>
+
+<!-- ✦ الوعي النفسي بوصفه بداية للتوازن -->
+<h1> الوعي النفسي بوصفه بداية للتوازن✦</h1>
+<div class="text-box">
+  <p style="text-align: right; line-height: 1.6;">
+   .إن فهم العُقَد النفسية لا يهدف إلى تصنيف الإنسان أو الحكم عليه، بل يساعد على بناء وعي أعمق بالنفس البشرية واحتياجاتها العاطفية والنفسية<br><br>
+   .فكلما أصبح الإنسان أكثر وعيًا بمشاعره وتجارب حياته، وأكثر قدرة على التعبير عنها بطريقة صحية، ازدادت قدرته على تحقيق التوازن النفسي والتكيف مع ضغوط الحياة بصورة أفضل<br><br>
+   .كما أن وجود بيئة داعمة تقوم على الحوار والتفهّم والاحتواء النفسي يُعدّ من أهم العوامل التي تساعد على الوقاية من تراكم الصراعات الداخلية وتعزيز الصحة النفسية لدى الأفراد
+  </p>
+</div>
+<!-- ✦ تفاعل مع الدماغ -->
+<h1 style="text-align:center; margin-top:50px;">
+  انقر على أقسام الدماغ لتتعرف على محاور الدراسة وأثرها على الإنسان وشخصيته ✦
+</h1>
+
+<div style="text-align:center; margin:30px;">
+  <div style="position:relative; display:inline-block;">
+    <!-- صورة الدماغ -->
+    <img src="brain.jpg" alt="رسم الدماغ" style="max-width:100%; height:auto;">
+
+    <!-- دوائر شبه شفافة مع الكلمات -->
+
+    <div class="circle" style="top:26%; left:39%;" data-info="البيئة الأسرية:الحوار والدعم داخل الأسرة يشكلان أساس الصحة النفسية فالبيئة الناقدة او المتجاهلة تضعف الثقة بالنفس و تزيد الحساسية اما البيئة الداعمة تعزز الأمان الداخلي و تقدير الذات ">
+      <span class="circle-label">البيئة الأسرية</span>
+    </div>
+
+    <div class="circle" style="top:17%; left:65%;" data-info="كبت المشاعر: تراكم المشاعر المكبوتة يخلق ضغطًا داخليًا مستمرًا و يقلل من قدرة الفرد على التعبير عن ذاته وفهم الآخرين حيث ينعكس في صورة قلق وتوتر وضعف جودة العلاقات الاجتماعية">
+      <span class="circle-label">كبت المشاعر</span>
+    </div>
+
+    <div class="circle" style="top:26%; left:86%;" data-info="مؤشرات العقد النفسية:تظهر في الشعور بعدم التقدير أو التفكير بالانتقام أو صعوبة التكيف و تعكس صراعات داخلية غير محلولة تؤثر على السلوك  و اذا لم تعالج تتحول الى انماط ثابتة تحدد ملامح الشخصية ">
+      <span class="circle-label">مؤشرات العقد النفسية</span>
+    </div>
+
+    <div class="circle" style="top:35%; left:60%;" data-info="التكيف الاجتماعي:يحدد مدى قدرة الفرد على بناء علاقات جديدة والمشاركة في الأنشطة فضعف التكيف يؤدي إلى الانعزال وصعوبة تكوين صداقات و التكيف الجيد يعزز الثقة بالنفس والمرونة في مواجهة الضغوط">
+      <span class="circle-label">التكيف الاجتماعي</span>
+    </div>
+  </div>
+</div>
+
+<!-- صندوق عرض المعلومات -->
+<div id="infoBox" class="text-box" style="display:none; text-align:center; font-size:20px; font-weight:bold;"></div>
+
+    <!-- سكربت الحركة -->
+  <script>
+  document.addEventListener("click", function() {
+    const audio = document.getElementById("bgMusic");
+    if (audio.paused) {
+      audio.play();
+    }
+  });
+    const words = document.querySelectorAll('.word');
+    const speeds = [];
+
+    // إعداد مواقع وسرعات عشوائية لكل كلمة
+    words.forEach(word => {
+      word.style.top = Math.random() * window.innerHeight + 'px';
+      word.style.left = Math.random() * window.innerWidth + 'px';
+      speeds.push({
+        dx: (Math.random() - 0.5) * 2, // سرعة أفقية
+        dy: (Math.random() - 0.5) * 2  // سرعة عمودية
+      });
+    });
+
+    function animate() {
+      words.forEach((word, i) => {
+        let x = parseFloat(word.style.left);
+        let y = parseFloat(word.style.top);
+
+        x += speeds[i].dx;
+        y += speeds[i].dy;
+
+        // ارتداد عند الحواف
+        if (x <= 0 || x + word.offsetWidth >= window.innerWidth) {
+          speeds[i].dx *= -1;
+        }
+        if (y <= 0 || y + word.offsetHeight >= window.innerHeight) {
+          speeds[i].dy *= -1;
+        }
+
+        word.style.left = x + 'px';
+        word.style.top = y + 'px';
+      });
+
+      requestAnimationFrame(animate);
+    }
+
+    animate();
+    // تفاعل الدوائر
+const circles = document.querySelectorAll('.circle');
+const infoBox = document.getElementById('infoBox');
+
+circles.forEach(circle => {
+  circle.addEventListener('click', () => {
+    infoBox.textContent = circle.getAttribute('data-info');
+    infoBox.style.display = 'block';
+    infoBox.style.opacity = 0;
+
+    // تأثير تلاشي عند الظهور
+    let opacity = 0;
+    const fade = setInterval(() => {
+      opacity += 0.05;
+      infoBox.style.opacity = opacity;
+      if (opacity >= 1) clearInterval(fade);
+    }, 30);
+  });
+});
+  const hamburger = document.querySelector('.hamburger-menu');
+  const sideMenu = document.querySelector('.side-menu');
+
+  hamburger.addEventListener('click', () => {
+    sideMenu.classList.toggle('active');
+  });
+  </script>
+</body>
+</html>
